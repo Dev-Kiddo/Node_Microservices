@@ -1,0 +1,19 @@
+services:
+  mongo:
+    image: mongodb/mongodb-community-server
+    container_name: user_mongodb
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  user-service:
+    build: ./userService
+    container_name: userService
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
